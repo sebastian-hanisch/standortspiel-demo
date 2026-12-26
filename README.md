@@ -9,8 +9,8 @@ und es geht um die **Erklärung des leeren Kerns** und um die Wahl der Aufteilun
 ## Kernfrage
 
 Kunden teilen die Fixkosten eines oder mehrerer Standorte und zahlen den Weg zum nächsten offenen Standort. **Gibt es eine Aufteilung, bei der keine Gruppe austreten will, und wenn nein: wie viel fehlt, und welche Aufteilung wählt man trotzdem?**
-Die Antwort der Demo auf das „Warum“: Der Kern ist **genau dann leer, wenn die Ganzzahligkeitslücke größer als 1 ist**, wenn also eine Lösung mit halb geöffneten Standorten billiger ist als jede ganzzahlige. Das ist hier für den Fall ohne Kapazitätsgrenze
-hergeleitet (Beweisskizze im 📐-Expander der App) und an 33.600 Zufallsinstanzen, an Ringen und an einem Handbeispiel gemessen.
+Die Antwort der Demo auf das „Warum“: Der Kern ist **genau dann leer, wenn die Ganzzahligkeitslücke größer als 1 ist**, wenn also eine Lösung mit halb geöffneten Standorten billiger ist als jede ganzzahlige. Das ist Theorem 2.1 bei Goemans und Skutella
+(Beweisskizze für den Fall ohne Kapazitätsgrenze im 📐-Expander der App). Gemessen ist es an 33.600 Zufallsinstanzen, an Ringen und an einem Handbeispiel.
 
 ## Modell
 
@@ -54,7 +54,7 @@ Jede Zahl steht in `tests/test_claims.py` (Zählungen exakt, LP-Werte als Band);
 | Cost of Stability und ρ*? | An 320 Instanzen (160 mit leerem Kern, n = 5 bis 8, 8 Konfigurationen): Cost of Stability gleich c(N) − LP bis 1,4·10⁻¹³, max(ρ*, 1) gleich c(N)/LP bis 6,7·10⁻¹⁶ (Messung dieser README, nicht im Test); im Repo an 14 Instanzen und zwei Ringen. | `test_price_of_stability_equals_cn_minus_lp`, `test_multiplicative_least_core_equals_the_gap_when_it_exceeds_one` |
 | Presets? | Standard (Zufalls-Seed 1, n = 8, m = 6, f = 60): Kern nicht leer, ε* = −5,538. „Zufall mit leerem Kern“ (Seed 1362, n = 6, m = 4, f = 60): ε* = 1,38 % von c(N). „Shapley außerhalb“ (Seed 182): zwei offene Standorte, Shapley-Überschuss 18,14. | `test_preset_numbers`, `tests/test_presets.py` |
 
-**Orakel (Scratch-Lauf des Baus, nicht im Repo):** 320 Instanzen (8 Konfigurationen mit n = 5 bis 8, je 20 mit leerem und 20 mit nichtleerem Kern): Koalitionswerte gegen Schleifen (n ≤ 6) Abweichung 0, Kern-leer-Kriterium gegen Lücke 0 Abweichungen, Duallösung dual zulässig und im Kern in allen 320,
+**Orakel (Scratch-Lauf des Baus, nicht im Repo):** 320 Instanzen (8 Konfigurationen mit n = 5 bis 8, je 20 mit leerem und 20 mit nichtleerem Kern): Koalitionswerte gegen Schleifen (n ≤ 6) Abweichung 0, Kern-leer-Kriterium gegen Lücke 0 Abweichungen, Duallösung in allen 320 dual zulässig und jede Koalitionsbedingung x(S) ≤ c(S) erfüllt,
 Nukleolus gegen `kern-demo` (n ≤ 7), Shapley gegen alle Reihenfolgen (n = 6), Abweichungen höchstens 1,2·10⁻¹². Laufzeiten (Messung dieser README, nicht im Test, ein Rechner): eine Instanz des Rasters rund 5 ms; n = 10 mit m = 8 samt Nukleolus und Relaxierung bis 5,1 s im schlechtesten von 20 geprüften Fällen (der Ring mit n = 10, f = 5, σ = 30);
 100 Instanzen des Kriteriums bei n = 20 bis 30 und m = 12 rund 1,3 s.
 
@@ -65,7 +65,7 @@ Nukleolus gegen `kern-demo` (n ≤ 7), Shapley gegen alle Reihenfolgen (n = 6), 
 - **Der Befund zum Shapley-Wert** gilt für n = 6, m = 4 und die gemessenen Fixkosten; die Herleitung (Zerfall bei k ≥ 2) gilt allgemein für das hier gebaute Spiel.
 - **Die Duallösung ist bei Gleichstand nicht eindeutig**; die Zahlen zu „Dual × Lücke“ gelten für die Lösung, die HiGHS liefert.
 - **Die Kern-Prüfung über alle Koalitionen** reicht bis n = 10 und m = 8 (Ring: m = n); darüber nur das Lückenkriterium (Experiment 6), das den Kern nicht konstruiert.
-- **Literatur:** von Goemans und Skutella (CORE Discussion Paper 2000/14) wurden nur Titel, Jahr und Zusammenfassung gelesen, nicht der Volltext; Kolen und der Begriff „cost of stability“ sind nicht geprüft. Nukleolus: D. Schmeidler 1969 („The nucleolus of a characteristic function game“); Maschler, Peleg, Shapley 1979 („Geometric properties of the kernel, nucleolus, and related solution concepts“); Titel und Jahre aus der README von `kern-demo` übernommen, hier nicht erneut geprüft.
+- **Literatur:** M. X. Goemans, M. Skutella, *Cooperative facility location games*, [TU Berlin, Report 655-1999](https://page.math.tu-berlin.de/~combi/coga-old/publications/techreports/1999/Report-655-1999.html) (Theorem 2.1; dort der Hinweis auf Kolen 1983). Cost of Stability: Begriff und Definition (für Spiele, in denen ein Gewinn verteilt wird) bei Bachrach, Elkind, Meir, Pasechnik, Zuckerman, Rothe, Rosenschein, *The Cost of Stability in Coalitional Games*, [arXiv:0907.4385](https://arxiv.org/abs/0907.4385); hier das Gegenstück für Kosten. Nukleolus: D. Schmeidler 1969 („The nucleolus of a characteristic function game“), Folgen linearer Programme unter anderem Maschler, Peleg, Shapley 1979 („Geometric properties of the kernel, nucleolus, and related solution concepts“); beide nach Benedek, Fliege, Nguyen, *Finding and verifying the nucleolus of cooperative games*, Mathematical Programming (2020), zitiert, die Originale sind nicht selbst gelesen.
 
 **Annahmen**
 - **Ein Kunde ist ein Spieler.** Ein Standort kostet Fixkosten f, ein Kunde den Weg zum nächsten offenen Standort. Wege sind euklidisch in der Ebene, Standorte unkapazitiert (ein offener Standort bedient beliebig viele Kunden). Fixkosten und Lagen sind **Modellannahmen**, keine Daten.
@@ -74,7 +74,7 @@ Nukleolus gegen `kern-demo` (n ≤ 7), Shapley gegen alle Reihenfolgen (n = 6), 
 
 **Grenzen**
 - Der Kern wird über alle 2^n − 2 echten Koalitionen per LP bestimmt, deshalb höchstens n = 10 Kunden und 8 Standorte (beim Ring m = n). Das Kriterium „Kern leer genau dann, wenn Lücke größer als 1“ braucht die Koalitionen nicht und reicht im Experiment 6 bis n = 30 mit 12 Standorten.
-- Die Gleichwertigkeit „Kern leer genau dann, wenn Lücke größer als 1“ ist für den unkapazitierten Fall hier hergeleitet (Beweisskizze im 📐-Expander) und an Instanzen gemessen. Sie ist nicht aus dem Volltext der Quelle übernommen.
+- Die Gleichwertigkeit „Kern leer genau dann, wenn Lücke größer als 1“ ist Theorem 2.1 bei Goemans und Skutella; den Fall ohne Kapazität hatte nach ihren Angaben schon Kolen (1983). Die Beweisskizze im 📐-Expander ist eigen, die Gleichwertigkeit zudem an Instanzen gemessen.
 - Die Ring-Formeln für Lücke und ε* sind hergeleitet und nur im gemessenen Bereich bestätigt (Experiment 5); außerhalb stimmen sie nicht.
 - Der Zuschuss „Cost of Stability“ ist ein Rechenwert des Modells, kein Vorschlag, wer ihn zahlen soll.
 
@@ -83,7 +83,7 @@ Nukleolus gegen `kern-demo` (n ≤ 7), Shapley gegen alle Reihenfolgen (n = 6), 
 - Zufallsinstanzen haben selten einen leeren Kern, und der Effekt ist dort klein; die Presets mit Dreieck und Ring sind **konstruiert**, damit man den leeren Kern überhaupt sieht.
 - Die Duallösung der Relaxierung ist bei Gleichstand nicht eindeutig. Die Aufteilung „Dual × Lücke“ nimmt die Lösung, die HiGHS liefert; die Zahlen dazu gelten für diese Wahl.
 - Der Befund zum Shapley-Wert (Experiment 3) gilt für n = 6 Kunden und m = 4 Standorte mit den gemessenen Fixkosten.
-- Literatur: von Goemans und Skutella wurden nur Titel, Jahr und Zusammenfassung gelesen (nicht der Volltext); Kolen und der Begriff „cost of stability“ sind nicht geprüft.
+- Literatur: Kolen (1983), Schmeidler (1969) und Maschler, Peleg, Shapley (1979) sind nicht selbst gelesen, sondern nach Goemans und Skutella bzw. Benedek, Fliege und Nguyen zitiert.
 
 ## Befunde und Korrekturen gegenüber dem Plan
 

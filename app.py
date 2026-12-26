@@ -470,7 +470,7 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown("**Dual.** Preise v_i je Kunde; die Zahlungsbereitschaft über die Wege darf die Fixkosten jedes Standorts nicht übersteigen:")
     st.latex(r"\mathrm{LP} = \max \sum_{i \in N} v_i \qquad \text{so dass}\quad \sum_{i \in N} \max(0,\, v_i - d_{ij}) \le f_j\ \ (j \in J)")
     st.markdown(
-        "**Satz (hier hergeleitet, an Instanzen gemessen).** Der Kern ist genau dann nicht leer, wenn c(N) = LP. "
+        "**Satz** (Goemans und Skutella, Theorem 2.1; an Instanzen nachgemessen). Der Kern ist genau dann nicht leer, wenn c(N) = LP. "
         "*Beweisskizze.* (⇒) Sei x im Kern und S_j = {i : x_i > d_ij}. Die Koalition S_j kann allein den Standort j öffnen, also gilt x(S_j) ≤ c(S_j) ≤ f_j + Σ_{i∈S_j} d_ij, das ist Σ_i max(0, x_i − d_ij) ≤ f_j. "
         "Damit ist x dual zulässig, und die schwache Dualität gibt c(N) = x(N) ≤ LP ≤ c(N). (⇐) Ist c(N) = LP, dann ist eine optimale Duallösung v mit Σ v_i = c(N) auf jede Koalition S eingeschränkt dual zulässig für die Relaxierung von S, "
         "also v(S) ≤ LP(S) ≤ c(S): v liegt im Kern. Aus demselben Schluss folgt, dass der kleinste Zuschuss c(N) − LP ist und dass bei leerem Kern ρ\\* = c(N)/LP gilt."
@@ -489,9 +489,10 @@ with st.expander("📐 Mathematische Formulierung"):
         "und c(N) ist ein anderer Ausdruck; dort stützt sich die Aussage „Kern leer“ nicht auf diese Formeln, sondern auf die Messung: bei s = 100 ist der Kern in der Prüfung mit dem Least-Core-LP für f = 5, 10, 20, 30 und 36 leer."
     )
     st.markdown(
-        "**Literatur.** M. X. Goemans, M. Skutella: *Cooperative facility location games*, CORE Discussion Paper 2000/14 (Université catholique de Louvain, 2000): nur Titel, Jahr und Zusammenfassung gelesen, nicht der Volltext. "
-        "Kolen (Duallösungen als Kernpunkte) und der Begriff „cost of stability“: nicht geprüft. Nukleolus: D. Schmeidler 1969 („The nucleolus of a characteristic function game“); "
-        "Maschler, Peleg, Shapley 1979 („Geometric properties of the kernel, nucleolus, and related solution concepts“); Titel und Jahre aus der README von `kern-demo` übernommen, hier nicht erneut geprüft."
+        "**Literatur.** M. X. Goemans, M. Skutella: *Cooperative facility location games*, TU Berlin, Report 655-1999 (Theorem 2.1: Der Kern ist genau dann nicht leer, wenn "
+        "die LP-Relaxierung keine Lücke hat; den Fall ohne Kapazität hatte nach ihren Angaben schon Kolen 1983). Cost of Stability: Begriff und Definition (für Spiele, in denen ein Gewinn verteilt wird) bei "
+        "Bachrach u. a., *The Cost of Stability in Coalitional Games*, arXiv:0907.4385; hier das Gegenstück für Kosten. Nukleolus: D. Schmeidler 1969, Folgen linearer Programme unter anderem "
+        "Maschler, Peleg, Shapley 1979; beide nach Benedek, Fliege, Nguyen, *Finding and verifying the nucleolus of cooperative games*, Mathematical Programming (2020), zitiert, die Originale sind nicht selbst gelesen."
     )
 
 st.markdown("---")
